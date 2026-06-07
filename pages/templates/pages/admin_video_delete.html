@@ -1,0 +1,22 @@
+{% extends 'pages/admin_base.html' %}
+{% block title %}Delete Video - Krishoker Dorpon{% endblock %}
+{% block breadcrumb %}Delete Video{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <a href="{% url 'admin_video_list' %}" class="back-to-dashboard mb-8">
+        <i class="fas fa-arrow-left"></i>
+        Back to Videos
+    </a>
+
+    <div class="bg-white rounded-3xl shadow-sm border border-gray-200 p-10 text-center">
+        <h1 class="text-3xl font-bold text-gray-900 mb-4" data-lang-key="admin_delete_title">Are you sure?</h1>
+        <p class="text-gray-600 mb-8" data-lang-key="admin_delete_warning" data-lang-var-title="{{ video.title }}">"{{ video.title }}" will be deleted permanently and cannot be recovered.</p>
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+            <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white rounded-2xl px-6 py-3 font-semibold" data-lang-key="admin_delete_confirm">Yes, delete</button>
+        </form>
+        <a href="{% url 'admin_video_list' %}" class="inline-block mt-6 text-green-700 hover:underline" data-lang-key="admin_delete_cancel">Cancel and go back</a>
+    </div>
+</div>
+{% endblock %}

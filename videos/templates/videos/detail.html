@@ -1,0 +1,94 @@
+{% extends 'pages/base.html' %}
+{% block title %}{{ video.title }} - Krishoker Dorpon{% endblock %}
+
+{% block content %}
+<section class="bg-slate-50 min-h-screen py-16">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid gap-10 lg:grid-cols-[2fr_1fr] mb-12">
+            <div class="space-y-6">
+                <div class="bg-white rounded-3xl shadow-sm overflow-hidden border border-gray-200">
+                    <div class="aspect-video bg-black relative">
+                        <iframe 
+                            id="ytplayer" 
+                            class="w-full h-full" 
+                            src="{{ video.youtube_embed_url }}{% if '?' in video.youtube_embed_url %}&{% else %}?{% endif %}origin={{ request.scheme }}://{{ request.get_host }}" 
+                            title="{{ video.title }}" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl shadow-sm border border-gray-200 p-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                        <div>
+                            <h1 class="text-3xl font-bold text-gray-900">{{ video.title }}</h1>
+                            <p class="mt-2 text-sm text-gray-500">{{ video.published_date|date:'F d, Y' }} · {{ youtube_views }} বার দেখা হয়েছে</p>
+                        </div>
+                        <span class="inline-flex items-center gap-2 bg-green-50 text-green-700 rounded-full px-4 py-2 text-sm">{{ video.category_label|default:'General' }}</span>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed whitespace-pre-line">{{ video.description }}</p>
+                </div>
+            </div>
+
+            <aside class="space-y-6">
+                <div class="bg-white rounded-3xl shadow-sm border border-gray-200 p-8">
+                    <h2 class="text-2xl font-semibold text-gray-900 mb-4" data-lang-key="detail_title">Video details</h2>
+                    <dl class="space-y-4 text-sm text-gray-600">
+                        <div class="flex justify-between">
+                            <dt data-lang-key="detail_category">Category</dt>
+                            <dd>{{ video.category_label|default:'General' }}</dd>
+                        </div>
+                        <div class="flex justify-between">
+                            <dt data-lang-key="detail_published">Published</dt>
+                            <dd>{{ video.published_date|date:'Y-m-d' }}</dd>
+                        </div>
+                        <div class="flex justify-between">
+                            <dt data-lang-key="detail_views">Views</dt>
+                            <dd>{{ youtube_views }}</dd>
+                        </div>
+                        <div class="flex justify-between">
+                            <dt data-lang-key="detail_uploaded_by">Uploaded by</dt>
+                            <dd>
+                                {% if video.uploaded_by %}
+                                    {{ video.uploaded_by.username }}
+                                {% else %}
+                                    <span data-lang-key="detail_by_admin">Admin user</span>
+                                {% endif %}
+                            </dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div class="bg-white rounded-3xl shadow-sm border border-gray-200 p-8">
+                    <h2 class="text-2xl font-semibold text-gray-900 mb-4" data-lang-key="detail_related">Related videos</h2>
+                    <div class="space-y-4">
+                        {% for item in related_videos %}
+                        <a href="{% url 'video_detail' item.pk %}" class="block rounded-3xl border border-gray-200 p-4 hover:border-green-300 hover:shadow-sm transition">
+                            <h3 class="text-lg font-semibold text-gray-900">{{ item.title }}</h3>
+                            <p class="text-sm text-gray-500 mt-1">{{ item.category_label|default:'General' }} · {{ item.published_date|date:'M d' }}</p>
+                        </a>
+                        {% empty %}
+                        <p class="text-gray-500" data-lang-key="detail_no_related">No more videos available.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<script>
+    var tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    var firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    var player;
+    function onYouTubeIframeAPIReady() {
+        console.log('YouTube Player Ready');
+    }
+</script>
+{% endblock %}

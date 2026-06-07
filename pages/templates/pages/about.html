@@ -1,0 +1,274 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+{% block title %}About - Krishoker Dorpon{% endblock %}
+
+{% block content %}
+<style>
+  .about-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 0 4rem;
+    background:
+      radial-gradient(circle at top left, rgba(74,222,128,.18), transparent 30%),
+      linear-gradient(180deg, #f8fff9 0%, #f8fafc 45%, #ffffff 100%);
+  }
+  .about-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,0));
+    pointer-events: none;
+  }
+  .about-hero .section-inner { position: relative; z-index: 1; }
+  .reveal { opacity: 0; transform: translateY(24px); animation: fadeInUp .85s ease-out forwards; }
+  .reveal.delay-1 { animation-delay: .12s; }
+  .reveal.delay-2 { animation-delay: .24s; }
+  .reveal.delay-3 { animation-delay: .36s; }
+  .about-chip {
+    display: inline-flex; align-items: center; gap: .75rem;
+    border-radius: 999px; background: rgba(16,185,129,.12);
+    color: #047857; padding: .9rem 1.2rem; font-weight: 700;
+    letter-spacing: .02em; box-shadow: 0 10px 30px rgba(22,163,74,.08);
+  }
+  .about-chip i { color: #10b981; }
+  .about-hero h1 {
+    font-size: clamp(2.3rem, 4vw, 3.35rem);
+    line-height: 1.05;
+    letter-spacing: -.035em;
+    letter-spacing: -.025em;
+    color: #0f172a;
+    margin-top: 1.25rem;
+    font-weight: 800;
+    text-wrap: balance;
+  }
+  .about-hero p { max-width: 44rem; margin-top: 1.4rem; color: #475569; font-size: 1.05rem; line-height: 1.85; }
+  .about-stats { margin-top: 2.5rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .about-stat {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fff9 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 1.6rem;
+    padding: 1.35rem;
+    box-shadow: 0 18px 55px rgba(15,23,42,.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-stat::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(34,197,94,.08), transparent 35%);
+    pointer-events: none;
+  }
+  .about-stat strong { display: block; font-size: 2rem; color: #16a34a; position: relative; z-index: 1; }
+  .about-stat span { display: block; margin-top: .45rem; color: #64748b; position: relative; z-index: 1; }
+  .about-image-card {
+    min-height: 34rem;
+    border-radius: 2.5rem;
+    overflow: hidden;
+    box-shadow: 0 32px 90px rgba(15,23,42,.08);
+    background: linear-gradient(135deg, #f8fff5, #ecfdf5);
+    position: relative;
+    border: 1px solid rgba(148,163,184,.18);
+  }
+  .about-image-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top left, rgba(16,185,129,.14), transparent 30%),
+                radial-gradient(circle at bottom right, rgba(74,222,128,.14), transparent 22%);
+    pointer-events: none;
+  }
+  .about-image-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .9s ease;
+  }
+  .about-image-card:hover img {
+    transform: scale(1.04);
+  }
+  .about-image-tag {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .9rem 1.2rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,.88);
+    color: #047857;
+    font-weight: 700;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(15,23,42,.08);
+    box-shadow: 0 18px 50px rgba(15,23,42,.08);
+    z-index: 2;
+  }
+  .feature-callout {
+    position: absolute;
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: -1.4rem;
+    border-radius: 1.4rem;
+    background: rgba(255,255,255,.95);
+    padding: 1.2rem;
+    border: 1px solid rgba(148,163,184,.18);
+    box-shadow: 0 24px 60px rgba(15,23,42,.12);
+    backdrop-filter: blur(12px);
+  }
+  .about-feature-grid { margin-top: 4.8rem; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .about-card {
+    border-radius: 1.75rem;
+    border: 1px solid #e2e8f0;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fff9 100%);
+    padding: 1.4rem;
+    box-shadow: 0 18px 50px rgba(15,23,42,.05);
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+  .about-card:hover { transform: translateY(-8px); box-shadow: 0 28px 70px rgba(15,23,42,.08); }
+  .about-card .icon-wrap { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 1.15rem; background: rgba(16,185,129,.12); color: #047857; margin-bottom: 1rem; box-shadow: inset 0 0 0 1px rgba(22,163,74,.08); }
+  .about-card h2 { font-size: 1.25rem; color: #0f172a; margin-bottom: .85rem; }
+  .about-card p { color: #64748b; line-height: 1.8; }
+  .about-quote { margin-top: 4rem; display: grid; gap: 1.5rem; grid-template-columns: minmax(280px, 1fr) 1.5fr; align-items: stretch; }
+  .about-quote { margin-top: 4rem; display: grid; gap: 1.5rem; grid-template-columns: minmax(320px, 1fr) 1.4fr; align-items: stretch; }
+  .about-quote .quote-panel {
+    position: relative; overflow: hidden;
+    padding: 2rem;
+    border-radius: 1.75rem;
+    background: linear-gradient(135deg, rgba(16,185,129,.12), rgba(236,253,245,.98));
+    border: 1px solid rgba(16,185,129,.18);
+    box-shadow: 0 18px 50px rgba(15,23,42,.08);
+  }
+  .about-quote .quote-panel::before {
+    content: '“'; position: absolute; top: .8rem; left: .9rem;
+    font-size: 4rem; line-height: 1; color: rgba(16,185,129,.16);
+  }
+  .about-quote .quote-panel::after {
+    content: '';
+    position: absolute; right: -40px; bottom: -40px; width: 160px; height: 160px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(34,197,94,.12), transparent 65%);
+  }
+  .about-quote blockquote { position: relative; z-index: 1; margin: 0; font-size: 1.08rem; line-height: 1.9; color: #0f172a; }
+  .about-quote footer { position: relative; z-index: 1; margin-top: 1.25rem; color: #475569; font-weight: 700; }
+  .about-different {
+    border-radius: 1.75rem;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fff9 100%);
+    border: 1px solid rgba(148,163,184,.18);
+    box-shadow: 0 24px 60px rgba(15,23,42,.08);
+    padding: 1.6rem;
+    position: relative; overflow: hidden;
+  }
+  .about-different::before {
+    content: '';
+    position: absolute; inset: -1px;
+    background: linear-gradient(135deg, rgba(34,197,94,.10), transparent 35%, rgba(34,197,94,.04));
+    pointer-events: none;
+  }
+  .about-different h2 {
+    position: relative; z-index: 1;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    line-height: 1.15; font-weight: 800; color: #0f172a; margin-bottom: .75rem;
+  }
+  .about-different p {
+    position: relative; z-index: 1;
+    color: #475569; line-height: 1.85; font-size: 1rem;
+  }
+  .about-different-badges {
+    position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.1rem;
+  }
+  .about-different-badges span {
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .55rem .85rem; border-radius: 999px; background: #ecfdf5; color: #166534;
+    border: 1px solid rgba(34,197,94,.18); font-size: .88rem; font-weight: 700;
+  }
+  @media (max-width: 1024px) {
+    .about-hero { padding-top: 4.5rem; }
+    .about-quote { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .about-hero { padding: 4rem 0 3rem; }
+    .about-image-card { min-height: 24rem; }
+    .feature-callout { position: static; margin-top: 1rem; }
+    .about-hero p { font-size: 1rem; }
+  }
+  @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+</style>
+
+<section class="about-hero">
+  <div class="max-w-7xl mx-auto px-6 section-inner">
+    <div class="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-center">
+      <div>
+        <span class="about-chip reveal delay-1" data-lang-key="about_chip"><i class="fas fa-seedling"></i> Trusted agricultural learning</span>
+        <h1 class="reveal delay-2" data-lang-key="about_title">Nurturing smarter farms with video lessons made for real farmers.</h1>
+        <p class="reveal delay-3" data-lang-key="about_description">Krishoker Dorpon combines practical tutorials, crop science, and market insights to give farmers a trusted learning experience. Our resources are designed to be clear, local, and immediately useful.</p>
+        <div class="about-stats reveal delay-3">
+          <div class="about-stat">
+            <strong>1,200+</strong>
+            <span data-lang-key="about_stat_guides">Guides and videos</span>
+          </div>
+          <div class="about-stat">
+            <strong>95%</strong>
+            <span data-lang-key="about_stat_satisfaction">Farmer satisfaction</span>
+          </div>
+          <div class="about-stat">
+            <strong>24/7</strong>
+            <span data-lang-key="about_stat_support">Support and updates</span>
+          </div>
+        </div>
+      </div>
+      <div class="relative reveal delay-2">
+        <div class="about-image-card">
+          <span class="about-image-tag" data-lang-key="about_image_tag"><i class="fas fa-seedling"></i> Trusted farming insight</span>
+          <img src="/static/images/about.jpeg" alt="Farmers in the field" />
+        </div>
+        <div class="feature-callout">
+          <div class="flex items-start gap-4">
+            <div class="flex h-14 w-14 items-center justify-center rounded-3xl bg-green-50 text-green-700 text-2xl">
+              <i class="fas fa-leaf"></i>
+            </div>
+            <div>
+              <p class="text-sm uppercase tracking-[0.2em] text-slate-500" data-lang-key="about_mission_label">Our mission</p>
+              <p class="mt-2 text-lg font-semibold text-slate-900" data-lang-key="about_mission_text">Grow knowledge for every field.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-feature-grid">
+      <article class="about-card reveal delay-1">
+        <div class="icon-wrap"><i class="fas fa-bullseye"></i></div>
+        <h2 data-lang-key="about_card_1_title">Purpose-built content</h2>
+        <p data-lang-key="about_card_1_text">Every lesson is tailored for farmers, using easy language, local examples, and step-by-step instructions that work in the field.</p>
+      </article>
+      <article class="about-card reveal delay-2">
+        <div class="icon-wrap"><i class="fas fa-users"></i></div>
+        <h2 data-lang-key="about_card_2_title">Farmer-first community</h2>
+        <p data-lang-key="about_card_2_text">We listen to farmers and adapt our videos to real needs, from crop care to market timing and sustainable practices.</p>
+      </article>
+      <article class="about-card reveal delay-3">
+        <div class="icon-wrap"><i class="fas fa-chart-line"></i></div>
+        <h2 data-lang-key="about_card_3_title">Better outcomes</h2>
+        <p data-lang-key="about_card_3_text">Our tutorials help farmers save costs, improve yields, and make more confident decisions for every season.</p>
+      </article>
+    </div>
+
+    <section class="about-quote reveal delay-2">
+      <div class="quote-panel">
+        <blockquote>We believe every farmer deserves a trusted guide that turns knowledge into better harvests. That’s why we build content that feels fresh, practical, and easy to follow.</blockquote>
+        <footer>— Krishoker Dorpon Team</footer>
+      </div>
+      <div class="about-different">
+        <h2>What makes us different</h2>
+        <p>From village fields to market stalls, our platform blends video learning with actionable steps you can use immediately. We deliver knowledge, not just information.</p>
+        <div class="about-different-badges">
+          <span><i class="fas fa-check-circle"></i> Practical guidance</span>
+          <span><i class="fas fa-bolt"></i> Fast learning</span>
+          <span><i class="fas fa-seedling"></i> Sustainable focus</span>
+          <span><i class="fas fa-globe"></i> Local relevance</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+{% endblock %}

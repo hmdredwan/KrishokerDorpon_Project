@@ -1,0 +1,36 @@
+# Django
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+db.sqlite3
+db.sqlite3-journal
+
+# Virtual Environment
+krishok_venv/
+venv/
+env/
+ENV/
+virtualenv/
+.venv/
+
+# Environment variables
+.env
+.env.local
+
+# Logs
+*.log
+logs/
+
+# Static & Media (optional - you can keep if small)
+staticfiles/
+media/
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# OS
+.DS_Store
+Thumbs.db

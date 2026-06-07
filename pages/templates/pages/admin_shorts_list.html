@@ -1,0 +1,45 @@
+{% extends 'pages/admin_base.html' %}
+{% block title %}Shorts Management - Krishoker Dorpon{% endblock %}
+{% block breadcrumb %}Shorts{% endblock %}
+
+{% block content %}
+<div>
+    <div class="flex items-center justify-between mb-8">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-900">Shorts Management</h1>
+            <p class="text-gray-600 mt-2">Manage YouTube Shorts from the custom admin dashboard.</p>
+        </div>
+        <a href="{% url 'admin_shorts_create' %}" class="inline-flex items-center gap-2 bg-green-600 text-white px-5 py-3 rounded-2xl hover:bg-green-700">+ Add Shorts</a>
+    </div>
+
+    <div class="overflow-x-auto bg-white rounded-3xl shadow-sm border border-gray-200">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase">Title</th>
+                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase">Category</th>
+                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase">Status</th>
+                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase">Published</th>
+                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 bg-white">
+                {% for item in shorts %}
+                <tr>
+                    <td class="px-6 py-4 text-sm text-gray-900">{{ item.title }}</td>
+                    <td class="px-6 py-4 text-sm text-gray-600">{{ item.category.name|default:'General' }}</td>
+                    <td class="px-6 py-4 text-sm">{% if item.is_published %}<span class="rounded-full bg-green-100 text-green-800 px-3 py-1 text-xs">Published</span>{% else %}<span class="rounded-full bg-yellow-100 text-yellow-800 px-3 py-1 text-xs">Draft</span>{% endif %}</td>
+                    <td class="px-6 py-4 text-sm text-gray-600">{{ item.published_date|date:'Y-m-d' }}</td>
+                    <td class="px-6 py-4 text-sm text-gray-600 flex gap-3">
+                        <a href="{% url 'admin_shorts_edit' item.pk %}" class="text-blue-600 hover:underline">Edit</a>
+                        <a href="{% url 'admin_shorts_delete' item.pk %}" class="text-red-600 hover:underline">Delete</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="px-6 py-6 text-center text-gray-500">No shorts available.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

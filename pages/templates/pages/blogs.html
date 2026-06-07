@@ -1,0 +1,91 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+{% block title %}Blogs - Krishoker Dorpon{% endblock %}
+
+{% block content %}
+<section class="bg-slate-50 py-16 md:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-12 text-center">
+      <p class="text-sm uppercase tracking-[0.25em] text-green-700">Blogs</p>
+      <h1 class="mt-3 text-4xl md:text-5xl font-black text-slate-900">Latest insights from Krishoker Dorpon</h1>
+      <p class="mt-4 text-slate-600 max-w-3xl mx-auto">Explore our latest articles, expert notes, and practical updates curated for modern farming communities.</p>
+    </div>
+
+    {% if featured %}
+    <section class="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] mb-12 ">
+      {% with featured.0 as main_post %}
+      <article class="blog-card rounded-[28px] border border-slate-200 bg-white shadow-xl overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-2xl">
+        {% if main_post.image %}
+        <img src="{{ main_post.image.url }}" alt="{{ main_post.title }}" class="h-56 md:h-64 lg:h-72 w-full object-cover" />
+        {% endif %}
+        <div class="p-6 md:p-7 lg:p-8">
+          <div class="flex flex-wrap items-center gap-2 text-sm text-slate-500 mb-4">
+            <span class="rounded-full bg-green-50 text-green-700 px-3 py-1">Featured</span>
+            <span>{{ main_post.published_at|date:'M d, Y' }}</span>
+            <span>•</span>
+            <span>{{ main_post.author }}</span>
+          </div>
+          <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-4 leading-tight">{{ main_post.title }}</h2>
+          <p class="text-slate-600 leading-7 text-[0.97rem] md:text-base">{{ main_post.excerpt|default:main_post.content|safe|truncatechars_html:220 }}</p>
+          <a href="{% url 'blog_detail' main_post.slug %}" class="mt-6 inline-flex items-center gap-2 rounded-full bg-green-600 text-white px-4 py-2.5 text-sm font-semibold hover:bg-green-700">Read full story <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+      {% endwith %}
+
+      <div class="grid gap-6">
+        {% for post in featured|slice:'1:' %}
+        <article class="blog-card delay-1 rounded-[24px] border border-slate-200 bg-white p-4 md:p-5 shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300">
+          <div class="text-xs uppercase tracking-[0.2em] text-green-700">Latest</div>
+          <h3 class="mt-2 text-lg md:text-xl font-semibold text-slate-900 leading-snug">{{ post.title }}</h3>
+          <p class="mt-2 text-slate-600 text-sm leading-6">{{ post.excerpt|default:post.content|safe|truncatechars_html:140 }}</p>
+          <a href="{% url 'blog_detail' post.slug %}" class="mt-4 inline-flex text-green-700 font-semibold text-sm">Continue reading</a>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="rounded-[32px] border border-slate-200 bg-white p-6 md:p-8 lg:p-10 shadow-xl">
+      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between mb-8">
+        <div>
+          <p class="text-sm uppercase tracking-[0.25em] text-green-700">All posts</p>
+          <h2 class="text-2xl font-bold text-slate-900">Featured articles</h2>
+        </div>
+        <span class="rounded-full bg-slate-100 text-slate-700 px-3 py-1 text-sm">{{ posts|length }} articles</span>
+      </div>
+      <div class="grid gap-7 md:grid-cols-2 xl:grid-cols-3">
+        {% for post in posts %}
+        <article class="blog-card delay-2 group rounded-[24px] border border-slate-200 bg-slate-50 p-4 md:p-5 shadow-sm hover:-translate-y-1 hover:shadow-xl transition duration-300">
+          {% if post.image %}
+          <img src="{{ post.image.url }}" alt="{{ post.title }}" class="h-40 md:h-44 w-full rounded-2xl object-cover" />
+          {% endif %}
+          <div class="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+            <span>{{ post.published_at|date:'M d, Y' }}</span>
+            <span>•</span>
+            <span>{{ post.author }}</span>
+          </div>
+          <h3 class="mt-3 text-lg md:text-xl font-semibold text-slate-900 group-hover:text-green-700 leading-snug">{{ post.title }}</h3>
+          <p class="mt-3 text-slate-600 text-sm leading-6">{{ post.excerpt|default:post.content|safe|truncatechars_html:160 }}</p>
+          <a href="{% url 'blog_detail' post.slug %}" class="mt-4 inline-flex items-center gap-2 text-green-700 font-semibold text-sm">Read article <i class="fas fa-arrow-right"></i></a>
+        </article>
+        {% empty %}
+        <div class="rounded-[28px] border border-dashed border-slate-300 bg-slate-50 p-10 text-center text-slate-500 col-span-full">No blog posts are available yet. Add one from the admin dashboard.</div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</section>
+<style>
+  .blog-card { opacity: 0; transform: translateY(18px); animation: blogFadeUp 0.75s ease-out forwards; }
+  .blog-card.delay-1 { animation-delay: 0.08s; }
+  .blog-card.delay-2 { animation-delay: 0.16s; }
+  .blog-card.delay-3 { animation-delay: 0.24s; }
+
+  @keyframes blogFadeUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+{% endblock %}

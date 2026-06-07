@@ -1,0 +1,55 @@
+{% extends 'pages/admin_base.html' %}
+{% block title %}Hero Banner Management - Krishoker Dorpon{% endblock %}
+{% block breadcrumb %}Hero Banners{% endblock %}
+
+{% block content %}
+<div>
+    <div class="flex items-center justify-between mb-8">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-900">Hero Banner Management</h1>
+            <p class="text-gray-600 mt-2">Manage homepage hero images, sort their order, and enable or disable each banner.</p>
+        </div>
+        <a href="{% url 'admin_hero_create' %}" class="inline-flex items-center gap-2 bg-green-600 text-white px-5 py-3 rounded-2xl hover:bg-green-700"><i class="fas fa-plus"></i> New banner</a>
+    </div>
+
+    <div class="overflow-x-auto bg-white rounded-3xl shadow-sm border border-gray-200">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Preview</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Title</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Order</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 bg-white">
+                    {% for hero in hero_images %}
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <img src="{{ hero.image.url }}" alt="{{ hero.alt_text|default:hero.title }}" class="h-16 w-24 rounded-2xl object-cover border border-gray-200" />
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ hero.title }}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm">
+                            {% if hero.is_active %}
+                                <span class="rounded-full bg-green-100 text-green-800 px-3 py-1 text-xs">Active</span>
+                            {% else %}
+                                <span class="rounded-full bg-gray-100 text-gray-700 px-3 py-1 text-xs">Hidden</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{{ hero.order }}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 flex gap-3">
+                            <a href="{% url 'admin_hero_edit' hero.pk %}" class="text-blue-600 hover:underline">Edit</a>
+                            <a href="{% url 'admin_hero_delete' hero.pk %}" class="text-red-600 hover:underline">Delete</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="px-6 py-6 text-center text-gray-500">No hero banners found. Add one to start a modern homepage slider.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+</div>
+{% endblock %}

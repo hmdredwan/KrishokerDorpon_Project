@@ -1,0 +1,111 @@
+{% extends 'pages/admin_base.html' %}
+{% block title %}Admin Dashboard - Krishoker Dorpon{% endblock %}
+{% block breadcrumb %}Dashboard{% endblock %}
+
+{% block content %}
+<div>
+    <div>
+        <h1 class="text-4xl font-bold text-gray-900 mb-2" data-lang-key="admin_dashboard_title">Admin Dashboard</h1>
+        <p class="text-gray-600" data-lang-key="admin_dashboard_description">Manage videos, check stats, and update site content from here.</p>
+    </div>
+
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10 mt-8">
+        <div class="rounded-3xl bg-white p-8 shadow-sm border border-gray-200">
+            <p class="text-sm text-gray-500" data-lang-key="admin_dashboard_total_videos">Total videos</p>
+            <p class="text-4xl font-bold text-green-700 mt-4">{{ videos_count }}</p>
+        </div>
+        <div class="rounded-3xl bg-white p-8 shadow-sm border border-gray-200">
+            <p class="text-sm text-gray-500" data-lang-key="admin_dashboard_published_videos">Published videos</p>
+            <p class="text-4xl font-bold text-green-700 mt-4">{{ published_count }}</p>
+        </div>
+        <div class="rounded-3xl bg-white p-8 shadow-sm border border-gray-200">
+            <p class="text-sm text-gray-500">Hero banners</p>
+            <p class="text-4xl font-bold text-green-700 mt-4">{{ hero_images_count }}</p>
+        </div>
+        <div class="rounded-3xl bg-white p-8 shadow-sm border border-gray-200">
+            <p class="text-sm text-gray-500">Blog posts</p>
+            <p class="text-4xl font-bold text-green-700 mt-4">{{ blog_count }}</p>
+        </div>
+        <div class="rounded-3xl bg-white p-8 shadow-sm border border-gray-200">
+            <p class="text-sm text-gray-500" data-lang-key="admin_dashboard_recent">Recent updates</p>
+            <p class="text-4xl font-bold text-green-700 mt-4">{{ recent_videos|length }}</p>
+        </div>
+    </div>
+
+    <div class="grid gap-6 xl:grid-cols-[1.3fr_0.9fr] mb-10">
+        <div class="bg-white rounded-3xl shadow-sm border border-gray-200 p-8">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-2xl font-semibold text-gray-900" data-lang-key="admin_dashboard_preview">Video preview panel</h2>
+                    <p class="text-gray-500 mt-1" data-lang-key="admin_dashboard_preview_text">See the latest uploaded video in a live preview.</p>
+                </div>
+                <a href="{% url 'admin_video_create' %}" class="text-green-700 hover:underline" data-lang-key="admin_dashboard_add">Add new</a>
+            </div>
+            {% if preview_video %}
+            <div class="rounded-3xl overflow-hidden border border-gray-200">
+                <iframe class="w-full aspect-video" src="{{ preview_video.youtube_embed_url }}{% if '?' in preview_video.youtube_embed_url %}&{% else %}?{% endif %}origin={{ request.scheme }}://{{ request.get_host }}" title="{{ preview_video.title }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="mt-5">
+                <h3 class="text-xl font-semibold text-gray-900">{{ preview_video.title }}</h3>
+                <p class="text-gray-600 mt-3">{{ preview_video.short_description }}</p>
+                <div class="mt-4 flex flex-wrap gap-3 text-sm text-gray-600">
+                    <span class="inline-flex items-center gap-2 bg-green-50 text-green-700 rounded-full px-3 py-1">{{ preview_video.category_label|default:'General' }}</span>
+                    <span>{{ preview_video.published_date|date:'Y-m-d' }}</span>
+                </div>
+            </div>
+            {% else %}
+            <div class="rounded-3xl bg-slate-50 border border-dashed border-gray-300 p-12 text-center text-gray-500" data-lang-key="admin_dashboard_no_preview">No preview available. Add a video first.</div>
+            {% endif %}
+        </div>
+        <div class="bg-white rounded-3xl shadow-sm border border-gray-200 p-8">
+            <h2 class="text-2xl font-semibold text-gray-900 mb-4" data-lang-key="admin_dashboard_quick_tips">Upload instructions</h2>
+            <ul class="space-y-3 text-gray-600 text-sm">
+                <li data-lang-key="admin_dashboard_tip_1">1. Add a title and description for each video.</li>
+                <li data-lang-key="admin_dashboard_tip_2">2. Use a public YouTube share link or embed URL.</li>
+                <li data-lang-key="admin_dashboard_tip_3">3. Add a thumbnail for a cleaner list view.</li>
+                <li data-lang-key="admin_dashboard_tip_4">4. Keep the published toggle on to show videos on the site.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow-sm border border-gray-200 p-8">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-semibold text-gray-900" data-lang-key="admin_dashboard_recent">Recent videos</h2>
+            <a href="{% url 'admin_video_create' %}" class="text-green-700 hover:underline" data-lang-key="admin_new_video">New video</a>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="min-w-full text-left divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-sm font-semibold text-gray-600" data-lang-key="admin_list_table_title">Title</th>
+                        <th class="px-6 py-3 text-sm font-semibold text-gray-600" data-lang-key="admin_list_table_category">Category</th>
+                        <th class="px-6 py-3 text-sm font-semibold text-gray-600" data-lang-key="admin_list_table_status">Status</th>
+                        <th class="px-6 py-3 text-sm font-semibold text-gray-600">Date</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    {% for video in recent_videos %}
+                    <tr>
+                        <td class="px-6 py-4 text-sm text-gray-900">{{ video.title }}</td>
+                        <td class="px-6 py-4 text-sm text-gray-600">{{ video.category_label|default:'General' }}</td>
+                        <td class="px-6 py-4 text-sm">
+                            {% if video.is_published %}
+                                <span class="inline-flex items-center px-3 py-1 rounded-full bg-green-100 text-green-800 text-xs" data-lang-key="admin_published">Published</span>
+                            {% else %}
+                                <span class="inline-flex items-center px-3 py-1 rounded-full bg-yellow-100 text-yellow-800 text-xs" data-lang-key="admin_draft">Draft</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-600">{{ video.published_date|date:'Y-m-d' }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="px-6 py-6 text-center text-gray-500" data-lang-key="admin_no_videos">No videos available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

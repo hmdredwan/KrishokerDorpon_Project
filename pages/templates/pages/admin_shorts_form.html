@@ -1,0 +1,28 @@
+{% extends 'pages/admin_base.html' %}
+{% block title %}{{ title }} - Krishoker Dorpon{% endblock %}
+{% block breadcrumb %}{{ title }}{% endblock %}
+
+{% block content %}
+<div>
+    <a href="{% url 'admin_shorts_list' %}" class="back-to-dashboard mb-8"><i class="fas fa-arrow-left"></i> Back to Shorts</a>
+    <div class="bg-white rounded-3xl shadow-sm border border-gray-200 p-10">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">{{ title }}</h1>
+        <p class="text-gray-600 mb-8">Add or update a YouTube Shorts entry from the custom dashboard.</p>
+        <form method="post" enctype="multipart/form-data" class="space-y-6">
+            {% csrf_token %}
+            <div class="grid gap-6 md:grid-cols-2">
+                <div>{{ form.title.label_tag }} {{ form.title }}</div>
+                <div>{{ form.category.label_tag }} {{ form.category }}</div>
+                <div class="md:col-span-2">{{ form.description.label_tag }} {{ form.description }}</div>
+                <div>{{ form.youtube_url.label_tag }} {{ form.youtube_url }}</div>
+                <div>{{ form.thumbnail.label_tag }} {{ form.thumbnail }}</div>
+                <div class="md:col-span-2 flex items-center gap-3">{{ form.is_published }} <label for="id_is_published" class="text-sm text-gray-700">Published</label></div>
+            </div>
+            <div class="flex gap-3">
+                <button type="submit" class="inline-flex items-center gap-2 bg-green-600 text-white px-5 py-3 rounded-2xl hover:bg-green-700">Save</button>
+                <a href="{% url 'admin_shorts_list' %}" class="inline-flex items-center gap-2 bg-gray-100 text-gray-700 px-5 py-3 rounded-2xl hover:bg-gray-200">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

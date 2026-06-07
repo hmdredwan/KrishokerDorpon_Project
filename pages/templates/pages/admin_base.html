@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin - Krishoker Dorpon{% endblock %}</title>
+    
+    {% load static tailwind_tags %}
+    {% tailwind_css %}
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        :root {
+            --sidebar-width: 230px;
+            --sidebar-collapsed: 80px;
+        }
+
+        body {
+            transition: margin-left 0.3s ease;
+        }
+
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        .admin-content-wrapper {
+            display: flex;
+            flex: 1;
+        }
+
+        .admin-sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+            color: white;
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            transition: width 0.3s ease;
+            z-index: 40;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .admin-sidebar.collapsed {
+            width: var(--sidebar-collapsed);
+        }
+
+        .admin-sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-align: center;
+        }
+
+        .admin-sidebar.collapsed .admin-sidebar-header {
+            justify-content: center;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+        }
+
+        .sidebar-logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .admin-sidebar.collapsed .sidebar-logo span {
+            display: none;
+        }
+
+        .toggle-sidebar {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .toggle-sidebar:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .admin-sidebar.collapsed .toggle-sidebar {
+            display: block;
+        }
+
+        .sidebar-nav {
+            padding: 20px 0;
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin: 0;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .admin-sidebar.collapsed .sidebar-nav a {
+            padding: 12px;
+            justify-content: center;
+        }
+
+        .sidebar-nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .sidebar-nav a.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border-left: 4px solid white;
+        }
+
+        .admin-sidebar.collapsed .sidebar-nav a.active {
+            border-left: none;
+            border-bottom: 4px solid white;
+        }
+
+        .sidebar-nav a i {
+            min-width: 24px;
+            text-align: center;
+        }
+
+        .sidebar-nav a span {
+            white-space: nowrap;
+        }
+
+        .admin-sidebar.collapsed .sidebar-nav a span {
+            display: none;
+        }
+
+        .admin-main {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            transition: margin-left 0.3s ease;
+        }
+
+        .admin-main.expanded {
+            margin-left: var(--sidebar-collapsed);
+        }
+
+        .admin-body {
+            padding: 32px;
+            background: #f8fafc;
+            min-height: calc(100vh - 200px);
+        }
+
+        .breadcrumb-bar {
+            background: white;
+            padding: 16px 32px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .breadcrumb a {
+            color: #15803d;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb i {
+            color: #cbd5e1;
+        }
+
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                width: var(--sidebar-collapsed);
+            }
+
+            .admin-sidebar.expanded-mobile {
+                width: var(--sidebar-width);
+            }
+
+            .admin-main {
+                margin-left: var(--sidebar-collapsed);
+            }
+
+            .admin-main.expanded-mobile {
+                margin-left: var(--sidebar-width);
+            }
+
+            .admin-body {
+                padding: 20px;
+            }
+
+            .sidebar-logo span,
+            .sidebar-nav a span {
+                display: none;
+            }
+
+            .admin-sidebar.expanded-mobile .sidebar-logo span,
+            .admin-sidebar.expanded-mobile .sidebar-nav a span {
+                display: inline;
+            }
+        }
+
+        .admin-footer {
+            background: #1e293b;
+            color: #94a3b8;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            border-top: 1px solid #334155;
+            margin-left: var(--sidebar-width);
+            transition: margin-left 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .admin-footer img {
+            height: 24px;
+            object-fit: contain;
+        }
+        .admin-footer a {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        .admin-footer a:hover {
+            opacity: 0.8;
+        }
+        .admin-footer.expanded {
+            margin-left: var(--sidebar-collapsed);
+        }
+
+        .back-to-dashboard {
+            background: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border-left: 4px solid #15803d;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #15803d;
+            text-decoration: none;
+            transition: all 0.2s;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-to-dashboard:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .back-to-dashboard i {
+            transition: transform 0.2s;
+        }
+
+        .back-to-dashboard:hover i {
+            transform: translateX(-4px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="admin-sidebar-header">
+                <div class="sidebar-logo">
+                    <img src="{% static 'images/logo.jpg' %}" alt="Logo" />
+                    <span>Krishoker<br />Dorpon</span>
+                </div>
+                <button class="toggle-sidebar" id="toggleSidebar" title="Collapse sidebar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <nav>
+                <ul class="sidebar-nav">
+                    <li>
+                        <a href="{% url 'admin_dashboard' %}" class="{% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'admin_hero_list' %}" class="{% if request.resolver_match.url_name in 'admin_hero_list admin_hero_create admin_hero_edit admin_hero_delete' %}active{% endif %}">
+                            <i class="fas fa-images"></i>
+                            <span>Hero Banners</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'admin_video_list' %}" class="{% if request.resolver_match.url_name in 'admin_video_list admin_video_create admin_video_edit admin_video_delete' %}active{% endif %}">
+                            <i class="fas fa-video"></i>
+                            <span>Videos</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'admin_shorts_list' %}" class="{% if request.resolver_match.url_name in 'admin_shorts_list admin_shorts_create admin_shorts_edit admin_shorts_delete' %}active{% endif %}">
+                            <i class="fas fa-clapperboard"></i>
+                            <span>Shorts</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'admin_blog_list' %}" class="{% if request.resolver_match.url_name in 'admin_blog_list admin_blog_create admin_blog_edit admin_blog_delete' %}active{% endif %}">
+                            <i class="fas fa-newspaper"></i>
+                            <span>Blogs</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'admin_category_list' %}" class="{% if request.resolver_match.url_name in 'admin_category_list admin_category_create admin_category_edit admin_category_delete' %}active{% endif %}">
+                            <i class="fas fa-tags"></i>
+                            <span>Categories</span>
+                        </a>
+                    </li>
+                    <li style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+                        <a href="{% url 'admin_logout' %}">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="admin-main" id="adminMain">
+            <div class="breadcrumb-bar">
+                <div class="breadcrumb">
+                    <a href="{% url 'admin_dashboard' %}"><i class="fas fa-home"></i></a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>{% block breadcrumb %}Admin{% endblock %}</span>
+                </div>
+            </div>
+
+            <div class="admin-body">
+                {% if messages %}
+                <div class="mb-6">
+                    {% for message in messages %}
+                        <div class="rounded-2xl px-5 py-4 mb-3 text-sm shadow-sm {% if message.tags == 'error' %}bg-red-100 text-red-800{% elif message.tags == 'success' %}bg-green-100 text-green-800{% else %}bg-blue-100 text-blue-800{% endif %}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="admin-footer" id="adminFooter">
+            <p>&copy; 2026 KrishokerDorpon. All Rights Reserved. | Developed by <a href="https://www.websoftbd.net" target="_blank" rel="noopener noreferrer" title="Visit WEBSOFTBD"><img src="{% static 'images/wsbd_logo.jpg' %}" alt="WEBSOFTBD logo" /></a></p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebar = document.getElementById('adminSidebar');
+            const main = document.getElementById('adminMain');
+            const footer = document.getElementById('adminFooter');
+            const toggleBtn = document.getElementById('toggleSidebar');
+            const isCollapsed = localStorage.getItem('adminSidebarCollapsed');
+
+            const toggleIcon = toggleBtn.querySelector('i');
+            function updateToggleButton() {
+                const collapsed = sidebar.classList.contains('collapsed');
+                toggleIcon.className = collapsed ? 'fas fa-chevron-right' : 'fas fa-times';
+                toggleBtn.title = collapsed ? 'Expand sidebar' : 'Collapse sidebar';
+            }
+
+            if (isCollapsed === 'true') {
+                sidebar.classList.add('collapsed');
+                main.classList.add('expanded');
+                footer.classList.add('expanded');
+            }
+
+            updateToggleButton();
+
+            toggleBtn.addEventListener('click', function() {
+                sidebar.classList.toggle('collapsed');
+                main.classList.toggle('expanded');
+                footer.classList.toggle('expanded');
+                localStorage.setItem('adminSidebarCollapsed', sidebar.classList.contains('collapsed'));
+                updateToggleButton();
+            });
+
+            // Mobile toggle
+            let mobileExpanded = false;
+            function handleResize() {
+                if (window.innerWidth <= 768) {
+                    if (!mobileExpanded && !sidebar.classList.contains('collapsed')) {
+                        sidebar.classList.add('collapsed');
+                        main.classList.add('expanded');
+                        footer.classList.add('expanded');
+                    }
+                } else {
+                    const savedState = localStorage.getItem('adminSidebarCollapsed');
+                    if (savedState === 'true') {
+                        sidebar.classList.add('collapsed');
+                        main.classList.add('expanded');
+                        footer.classList.add('expanded');
+                    } else {
+                        sidebar.classList.remove('collapsed');
+                        main.classList.remove('expanded');
+                        footer.classList.remove('expanded');
+                    }
+                }
+            }
+
+            window.addEventListener('resize', handleResize);
+            handleResize();
+        });
+    </script>
+</body>
+</html>

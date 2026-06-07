@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    {% load tailwind_tags %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Krishoker Dorpon is a modern farming knowledge platform offering videos, blogs, and practical agricultural insights for every farmer.">
+    <meta name="keywords" content="Krishoker Dorpon, farming knowledge, agriculture, farmer guidance, videos, blogs, Bangladesh agriculture">
+    <meta name="author" content="Krishoker Dorpon">
+    <meta property="og:title" content="Krishoker Dorpon | Modern Farming Knowledge">
+    <meta property="og:description" content="Discover practical farming advice, educational videos, and fresh agricultural insights from Krishoker Dorpon.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo.jpg' %}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Krishoker Dorpon | Modern Farming Knowledge">
+    <meta name="twitter:description" content="Practical farming guidance, educational videos, and fresh agricultural blogs for modern farmers.">
+    <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo.jpg' %}">
+    <link rel="icon" href="{% static 'images/logo.jpg' %}" type="image/jpeg">
+    <link rel="shortcut icon" href="{% static 'images/logo.jpg' %}" type="image/jpeg">
+    <link rel="apple-touch-icon" href="{% static 'images/logo.jpg' %}">
+    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+    <title>{% block title %}KrishokerDorpon - কৃষকের দর্পণ{% endblock %}</title>
+
+    {% tailwind_css %}
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        :root {
+            --g400: #4ade80;
+            --g500: #22c55e;
+            --g600: #16a34a;
+            --g700: #15803d;
+            --g800: #166534;
+            --g900: #14532d;
+            --s900: #0f172a;
+            --s800: #1e293b;
+        }
+
+        * { box-sizing: border-box; }
+
+        /* ── TOPBAR ── */
+        .topbar {
+            background: var(--s900);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding: .55rem 0;
+            font-size: 12.5px;
+        }
+        .topbar-inner {
+            max-width: 1280px; margin: 0 auto; padding: 0 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .topbar-social { display: flex; align-items: center; gap: .75rem; }
+        .topbar-social a {
+            width: 30px; height: 30px; border-radius: 999px;
+            display: inline-flex; align-items: center; justify-content: center;
+            color: rgba(255,255,255,.72); background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.08);
+            font-size: 13px; text-decoration: none;
+            transition: transform .25s ease, box-shadow .25s ease, color .25s ease, background .25s ease;
+        }
+        .topbar-social a:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(15,23,42,.25); }
+        .topbar-social a.facebook { color: #1877F2; background: rgba(24,119,242,.12); border-color: rgba(24,119,242,.18); }
+        .topbar-social a.youtube { color: #FF0000; background: rgba(255,0,0,.12); border-color: rgba(255,0,0,.18); }
+        .topbar-social a.whatsapp { color: #25D366; background: rgba(37,211,102,.12); border-color: rgba(37,211,102,.18); }
+        .topbar-social a.x {
+            color: #ffffff;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95));
+            border-color: rgba(148, 163, 184, 0.28);
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04), 0 6px 14px rgba(15,23,42,.35);
+        }
+        .topbar-social a.facebook:hover, .topbar-social a.youtube:hover, .topbar-social a.whatsapp:hover, .topbar-social a.x:hover {
+            filter: brightness(1.08);
+        }
+        .topbar-contact {
+            display: flex; align-items: center; gap: 1.5rem;
+            color: rgba(255,255,255,.4); font-size: 12px;
+        }
+        .topbar-contact span { display: flex; align-items: center; gap: 6px; }
+        .topbar-contact i { color: var(--g500); font-size: 11px; }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(255,255,255,.97);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,.07);
+            box-shadow: 0 1px 24px rgba(0,0,0,.07);
+        }
+        .navbar-inner {
+            max-width: 1280px; margin: 0 auto; padding: 0 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+            height: 72px;
+        }
+
+        /* logo */
+        .logo-wrap { display: flex; align-items: center; gap: 16px; text-decoration: none; }
+        .logo-icon {
+            width: 54px; height: 54px; border-radius: 16px; overflow: hidden;
+            background: var(--g600); flex-shrink: 0;
+            box-shadow: 0 5px 18px rgba(22,163,74,.28);
+        }
+        .logo-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .logo-text h1 {
+            font-size: 1.3rem; font-weight: 800; color: var(--g700);
+            line-height: 1.2; letter-spacing: -.02em; margin: 0;
+        }
+        .logo-text p {
+            font-size: .72rem; color: #94a3b8; margin: 0; letter-spacing: .03em;
+        }
+
+        /* nav links */
+        .nav-links {
+            display: flex; align-items: center; gap: 2rem;
+            list-style: none; padding: 0; margin: 0;
+        }
+        .nav-links a {
+            font-size: .93rem; font-weight: 600; color: var(--s800);
+            text-decoration: none; position: relative; padding-bottom: 3px;
+            transition: color .25s;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+            background: var(--g500); border-radius: 1px;
+            transform: scaleX(0); transition: transform .3s cubic-bezier(.22,1,.36,1);
+            transform-origin: left;
+        }
+        .nav-links a:hover { color: var(--g600); }
+        .nav-links a:hover::after { transform: scaleX(1); }
+        .nav-links a.active { color: var(--g600); }
+        .nav-links a.active::after { transform: scaleX(1); }
+
+        /* right controls */
+        .nav-right { display: flex; align-items: center; gap: .75rem; }
+
+        /* search */
+        .search-wrap { position: relative; }
+        .search-wrap input {
+            border: 1.5px solid #e2e8f0; border-radius: 999px;
+            padding: .55rem 1rem .55rem 2.6rem; font-size: .85rem; width: 240px;
+            background: #f8fafc; color: var(--s800); outline: none;
+            transition: all .3s;
+        }
+        .search-wrap input:focus {
+            border-color: var(--g500); background: #fff;
+            box-shadow: 0 0 0 3px rgba(34,197,94,.12); width: 280px;
+        }
+        .search-wrap input::placeholder { color: #94a3b8; }
+        .search-wrap i {
+            position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+            color: #94a3b8; font-size: 13px; pointer-events: none;
+        }
+
+        /* lang toggle */
+        .lang-btn {
+            background: #f1f5f9; color: var(--s800); border: 1.5px solid #e2e8f0;
+            padding: .5rem 1.1rem; border-radius: 999px; font-size: .83rem;
+            font-weight: 600; cursor: pointer; transition: all .25s; white-space: nowrap;
+        }
+        .lang-btn:hover { background: var(--g50); border-color: var(--g300); color: var(--g700); }
+
+        /* admin btn */
+        .admin-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(135deg, var(--g500), var(--g600));
+            color: #fff; padding: .55rem 1.3rem; border-radius: 999px;
+            font-size: .85rem; font-weight: 700; text-decoration: none;
+            transition: all .3s; box-shadow: 0 4px 16px rgba(34,197,94,.3);
+            white-space: nowrap;
+        }
+        .admin-btn:hover {
+            transform: translateY(-2px); box-shadow: 0 8px 24px rgba(34,197,94,.42);
+            background: linear-gradient(135deg, var(--g600), var(--g700));
+        }
+        .admin-btn i { font-size: 12px; }
+
+        /* mobile menu toggle */
+        .mobile-menu-btn {
+            display: none; background: none; border: none; cursor: pointer;
+            width: 40px; height: 40px; border-radius: 10px;
+            align-items: center; justify-content: center; color: var(--s800);
+            font-size: 1.2rem; transition: background .2s;
+        }
+        .mobile-menu-btn:hover { background: #f1f5f9; }
+
+        /* mobile nav */
+        .mobile-nav {
+            display: none; background: #fff; border-top: 1px solid #f1f5f9;
+            padding: 1rem 2rem 1.5rem;
+        }
+        .mobile-nav.open { display: block; }
+        .mobile-nav a {
+            display: block; padding: .7rem 0; font-size: .95rem; font-weight: 600;
+            color: var(--s800); text-decoration: none; border-bottom: 1px solid #f8fafc;
+            transition: color .2s;
+        }
+        .mobile-nav a:hover { color: var(--g600); }
+        .mobile-nav .mobile-search {
+            margin-top: 1rem; position: relative;
+        }
+        .mobile-nav .mobile-search input {
+            width: 100%; border: 1.5px solid #e2e8f0; border-radius: 999px;
+            padding: .65rem 1rem .65rem 2.6rem; font-size: .9rem; outline: none;
+        }
+        .mobile-nav .mobile-search i {
+            position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+            color: #94a3b8; font-size: 13px;
+        }
+        .mobile-nav .mobile-actions {
+            display: flex; gap: .75rem; margin-top: 1rem; flex-wrap: wrap;
+        }
+
+        /* ── MESSAGES ── */
+        .messages-wrap { max-width: 1280px; margin: 1.5rem auto 0; padding: 0 2rem; }
+        .msg {
+            border-radius: 14px; padding: 1rem 1.25rem; margin-bottom: .75rem;
+            font-size: .875rem; display: flex; align-items: center; gap: 10px;
+        }
+        .msg-error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+        .msg-success { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+        .msg-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+
+        /* ── FOOTER ── */
+        .site-footer {
+            background: var(--s900); color: #fff;
+            position: relative; overflow: hidden;
+        }
+        .footer-glow {
+            position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+            width: 600px; height: 300px; border-radius: 50%; pointer-events: none;
+            background: radial-gradient(ellipse, rgba(34,197,94,.07) 0%, transparent 70%);
+        }
+        .footer-top {
+            border-bottom: 1px solid rgba(255,255,255,.07);
+            padding: 4rem 0 3rem;
+        }
+        .footer-top-inner {
+            max-width: 1280px; margin: 0 auto; padding: 0 2rem;
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+        }
+        .footer-brand .logo-wrap { margin-bottom: 1.2rem; }
+        .footer-brand .logo-text h1 { color: #fff; font-size: 1.15rem; }
+        .footer-brand .logo-text p { color: rgba(255,255,255,.4); }
+        .footer-brand p.tagline {
+            font-size: .875rem; color: rgba(255,255,255,.45); line-height: 1.7; max-width: 280px;
+        }
+        .footer-social { display: flex; gap: .9rem; margin-top: 1.5rem; }
+        .footer-social a {
+            width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1);
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(255,255,255,.5); font-size: 14px; text-decoration: none;
+            transition: all .3s;
+        }
+        .footer-social a:hover { background: var(--g600); border-color: var(--g600); color: #fff; transform: translateY(-2px); }
+        .footer-col h4 {
+            font-size: .8rem; font-weight: 700; color: rgba(255,255,255,.35);
+            text-transform: uppercase; letter-spacing: .1em; margin-bottom: 1.2rem;
+        }
+        .footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .6rem; }
+        .footer-col ul li a {
+            font-size: .875rem; color: rgba(255,255,255,.5); text-decoration: none;
+            transition: color .25s; display: flex; align-items: center; gap: 7px;
+        }
+        .footer-col ul li a::before { content: ''; width: 5px; height: 1px; background: var(--g500); flex-shrink: 0; }
+        .footer-col ul li a:hover { color: var(--g400); }
+
+        .footer-bottom {
+            padding: 1.5rem 0;
+        }
+        .footer-bottom-inner {
+            max-width: 1280px; margin: 0 auto; padding: 0 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: .75rem;
+        }
+        .footer-bottom p { font-size: .8rem; color: rgba(255,255,255,.3); margin: 0; }
+        .footer-dev {
+            display: flex; align-items: center; gap: 8px;
+            font-size: .8rem; color: rgba(255,255,255,.3);
+        }
+        .footer-dev span {
+            font-weight: 700; color: var(--g400); letter-spacing: .04em;
+        }
+        .footer-dev a {
+            display: inline-flex; align-items: center; height: 32px; transition: opacity .3s;
+            text-decoration: none;
+        }
+        .footer-dev a:hover {
+            opacity: .8;
+        }
+        .footer-dev img {
+            height: 32px; object-fit: contain;
+        }
+
+        @media(max-width: 1024px) {
+            .footer-top-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+        }
+        @media(max-width: 768px) {
+            .nav-links, .nav-right .search-wrap, .topbar-contact { display: none; }
+            .mobile-menu-btn { display: flex; }
+            .topbar-inner { justify-content: center; }
+            .footer-top-inner { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-bottom-inner { flex-direction: column; text-align: center; }
+        }
+        @media(max-width: 480px) {
+            .navbar-inner { padding: 0 1.2rem; }
+            .logo-text h1 { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <!-- ── TOP BAR ── -->
+    <div class="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-social">
+                <a class="facebook" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a class="youtube" href="https://www.youtube.com/@krisokerdorpon8573" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a class="whatsapp" href="https://wa.me/8801712345678" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a class="x" href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+            </div>
+            <div class="topbar-contact">
+                <span><i class="fas fa-phone"></i> +8801712345678</span>
+                <span><i class="fas fa-envelope"></i> info@krishokerdorpon.com</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── MAIN NAVBAR ── -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+
+            <!-- Logo -->
+            <a href="/" class="logo-wrap">
+                <div class="logo-icon">
+                    <img src="{% static 'images/logo.jpg' %}" alt="Krishoker Dorpon logo" loading="lazy" />
+                </div>
+                <div class="logo-text">
+                    <h1 data-lang-key="brand_name">Krishoker Dorpon</h1>
+                    <p data-lang-key="brand_subtitle">Modern farming knowledge</p>
+                </div>
+            </a>
+
+            <!-- Desktop nav links -->
+            <ul class="nav-links">
+                <li><a href="/" data-lang-key="nav_home">Home</a></li>
+                <li><a href="/about/" data-lang-key="nav_about">About</a></li>
+                <li><a href="/videos/" data-lang-key="nav_videos">Videos</a></li>
+                <li><a href="/blogs/">Blogs</a></li>
+                <li><a href="/contact/" data-lang-key="nav_contact">Contact</a></li>
+            </ul>
+
+            <!-- Right controls -->
+            <div class="nav-right">
+                <div class="search-wrap">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search" data-lang-placeholder-key="search_placeholder" placeholder="Search videos..." />
+                </div>
+                <button id="language-toggle" class="lang-btn">বাংলা</button>
+                <!-- Mobile hamburger -->
+                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Mobile nav drawer -->
+        <div class="mobile-nav" id="mobile-nav">
+            <a href="/" data-lang-key="nav_home">Home</a>
+            <a href="/videos/" data-lang-key="nav_videos">Videos</a>
+            <a href="/blogs/">Blogs</a>
+            <a href="/about/" data-lang-key="nav_about">About</a>
+            <a href="/contact/" data-lang-key="nav_contact">Contact</a>
+            <div class="mobile-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="mobile-search" placeholder="Search videos..." />
+            </div>
+            <div class="mobile-actions">
+                <button id="language-toggle-mobile" class="lang-btn">বাংলা</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ── FLASH MESSAGES ── -->
+    {% if messages %}
+    <div class="messages-wrap">
+        {% for message in messages %}
+            <div class="msg {% if message.tags == 'error' %}msg-error{% elif message.tags == 'success' %}msg-success{% else %}msg-info{% endif %}">
+                <i class="fas {% if message.tags == 'error' %}fa-circle-exclamation{% elif message.tags == 'success' %}fa-circle-check{% else %}fa-circle-info{% endif %}"></i>
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+    <!-- ── FOOTER ── -->
+    <footer class="site-footer">
+        <div class="footer-glow"></div>
+
+        <div class="footer-top">
+            <div class="footer-top-inner">
+
+                <!-- Brand col -->
+                <div class="footer-brand">
+                    <a href="/" class="logo-wrap">
+                        <div class="logo-icon">
+                            <img src="{% static 'images/logo.jpg' %}" alt="logo" loading="lazy" />
+                        </div>
+                        <div class="logo-text">
+                            <h1 data-lang-key="footer_brand">Krishoker Dorpon</h1>
+                            <p data-lang-key="brand_subtitle">Modern farming knowledge</p>
+                        </div>
+                    </a>
+                    <p class="tagline" data-lang-key="footer_tagline">Modern agricultural knowledge for every farmer.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick links -->
+                <div class="footer-col">
+                    <h4>Quick links</h4>
+                    <ul>
+                        <li><a href="/" data-lang-key="nav_home">Home</a></li>
+                        <li><a href="/videos/" data-lang-key="nav_videos">Videos</a></li>
+                        <li><a href="/about/" data-lang-key="nav_about">About</a></li>
+                        <li><a href="/blogs/">Blogs</a></li>
+                        <li><a href="/contact/" data-lang-key="nav_contact">Contact</a></li>
+                        <li><a href="{% url 'admin_login' %}" class="footer-admin-link"><i class="fas fa-user-shield"></i> Admin Login</a></li>
+                    </ul>
+                </div>
+
+                <!-- Categories -->
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="/videos/?category=crop-advice">Crop Advice</a></li>
+                        <li><a href="/videos/?category=farming-techniques">Farming Techniques</a></li>
+                        <li><a href="/videos/?category=livestocks">Livestocks</a></li>
+                        <li><a href="/videos/?category=others">Others</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="tel:+8801712345678"><i class="fas fa-phone" style="color:var(--g500);margin-right:4px;"></i> +8801712345678</a></li>
+                        <li><a href="mailto:info@krishokerdorpon.com"><i class="fas fa-envelope" style="color:var(--g500);margin-right:4px;"></i> info@krishokerdorpon.com</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-bottom-inner">
+                <p>&copy; 2026 KrishokerDorpon. All Rights Reserved.</p>
+                <div class="footer-dev">
+                    <span data-lang-key="footer_developed_by">Developed by</span>
+                    &nbsp;<a href="https://www.websoftbd.net" target="_blank" rel="noopener noreferrer" title="Visit WEBSOFTBD"><img src="{% static 'images/wsbd_logo.jpg' %}" alt="WEBSOFTBD logo" /></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ── SCRIPTS ── -->
+    <script>
+        const TRANSLATIONS = {
+            en: {
+                nav_home: 'Home', nav_videos: 'Videos', nav_about: 'About', nav_contact: 'Contact',
+                search_placeholder: 'Search videos...', admin_login_btn: 'Admin Login',
+                footer_brand: 'Krishoker Dorpon', footer_tagline: 'Modern agricultural knowledge for every farmer.',
+                footer_developed_by: 'Developed by', brand_name: 'Krishoker Dorpon', brand_subtitle: 'Modern farming knowledge',
+                home_hero_badge: 'New & Secure', home_hero_title: 'Digital support for modern farmers',
+                home_hero_text: 'Video tutorials, practical farming tips, and market updates in one place. Grow smarter every season.',
+                home_watch_now: 'Watch Videos', home_admin_login: 'Admin Login',
+                home_feature_heading: 'New paths to better farming',
+                home_feature_intro: 'Find modern agriculture tutorials, crop care guidance, and growth strategies made for your farm.',
+                home_metric_views: 'Video Views', home_metric_categories: 'Expert Categories',
+                home_categories_section_title: 'Featured categories',
+                home_service_crops: 'Crop Advice', home_service_crops_text: 'Clear video guides for planting and crop care.',
+                home_service_irrigation: 'Irrigation & Soil', home_service_irrigation_text: 'Simple tips for water use and soil health.',
+                home_service_market: 'Market Analysis', home_service_market_text: 'Market and pricing insights for selling crops.',
+                home_category_label_one: 'Rice Farming', home_category_label_two: 'Vegetable Farming',
+                home_category_label_three: 'Animal Husbandry', home_category_label_four: 'Organic Farming',
+                home_feature_title_1: 'Detailed video guides', home_feature_text_1: 'Each video is made for farmers with practical field experience.',
+                home_feature_title_2: 'Instant insights', home_feature_text_2: 'See easy farming methods and harvesting tips quickly.',
+                admin_logout: 'Logout', admin_login_feature_1: 'Superuser limited access',
+                admin_login_feature_2: 'Real-time video stats', admin_login_feature_3: 'Secure modern login page',
+                admin_published: 'Published', admin_draft: 'Draft', detail_category: 'Category',
+                detail_views: 'Views', detail_uploaded_by: 'Uploaded by', admin_form_help_title: 'YouTube link format',
+                admin_form_help_text: 'The following YouTube URL formats are accepted:',
+                admin_form_help_note: '✗ Copy the share link from the YouTube Share button on the video page.',
+                admin_form_cancel: 'Cancel', admin_delete_confirm: 'Yes, delete', admin_delete_cancel: 'Cancel and go back',
+                videos_search_results: 'Search results for: "{query}"', videos_view_link: 'Watch',
+                videos_title: 'Video Guides', videos_subtitle: 'Browse the latest instructional videos uploaded by our admin team.',
+                videos_search_placeholder: 'Search videos...', videos_no_results: 'No videos found. Try another keyword or come back later.',
+                detail_title: 'Video details', detail_published: 'Published', detail_by_admin: 'Admin user',
+                detail_related: 'Related videos', detail_no_related: 'No more videos available.',
+                admin_dashboard_title: 'Admin Dashboard', admin_dashboard_description: 'Manage videos, check stats, and update site content from here.',
+                admin_dashboard_videos: 'Video list', admin_dashboard_add: 'Add new video',
+                admin_dashboard_total_videos: 'Total videos', admin_dashboard_published_videos: 'Published videos',
+                admin_dashboard_preview: 'Video preview panel', admin_dashboard_preview_text: 'See the latest uploaded video in a live preview.',
+                admin_dashboard_no_preview: 'No preview available. Add a video first.',
+                admin_dashboard_quick_tips: 'Quick publishing tips',
+                admin_dashboard_tip_1: '1. Add a title and description for each video.',
+                admin_dashboard_tip_2: '2. Use a public YouTube share link or embed URL.',
+                admin_dashboard_tip_3: '3. Add a thumbnail for a cleaner list view.',
+                admin_dashboard_tip_4: '4. Keep the published toggle on to show videos on the site.',
+                admin_dashboard_recent: 'Recent videos', admin_list_title: 'Video Management',
+                admin_list_description: 'Manage, edit, and delete videos here.', admin_new_video: 'New video',
+                admin_edit: 'Edit', admin_delete: 'Delete', admin_no_videos: 'No videos available.',
+                home_cta_title: 'Ready to grow smarter?', home_cta_text: 'Join thousands of farmers already using Krishoker Dorpon to improve their yield every season.',
+                home_cta_button: 'Browse Videos',
+                about_chip: 'Trusted agricultural learning', about_title: 'Nurturing smarter farms with video lessons made for real farmers.',
+                about_description: 'Krishoker Dorpon combines practical tutorials, crop science, and market insights to give farmers a trusted learning experience. Our resources are designed to be clear, local, and immediately useful.',
+                about_stat_guides: 'Guides and videos', about_stat_satisfaction: 'Farmer satisfaction', about_stat_support: 'Support and updates',
+                about_image_tag: 'Trusted farming insight', about_mission_label: 'Our mission', about_mission_text: 'Grow knowledge for every field.',
+                about_card_1_title: 'Purpose-built content', about_card_1_text: 'Every lesson is tailored for farmers, using easy language, local examples, and step-by-step instructions that work in the field.',
+                about_card_2_title: 'Farmer-first community', about_card_2_text: 'We listen to farmers and adapt our videos to real needs, from crop care to market timing and sustainable practices.',
+                about_card_3_title: 'Better outcomes', about_card_3_text: 'Our tutorials help farmers save costs, improve yields, and make more confident decisions for every season.',
+                about_quote_text: 'We believe every farmer deserves a trusted guide that turns knowledge into better harvests. That\'s why we build content that feels fresh, practical, and easy to follow.',
+                about_quote_footer: '— Krishoker Dorpon Team', about_diff_title: 'What makes us different',
+                about_diff_text: 'From village fields to market stalls, our platform blends video learning with actionable steps you can use immediately. We deliver knowledge, not just information.',
+                admin_login_title: 'Admin Login', admin_login_subtitle: 'Login as a superuser and manage videos and site content easily.',
+                admin_login_email_label: 'Username', admin_login_password_label: 'Password',
+                admin_login_button: 'Login', admin_login_note: 'Do not use this portal unless you are a superuser.',
+                admin_delete_title: 'Delete video', admin_delete_warning: 'Deleting "{title}" is permanent and cannot be undone.',
+                admin_form_title: 'Video details', admin_form_description: 'Fill in the details for the video.',
+                admin_form_back: 'Back to video list',
+                admin_form_instructions_1: '1. Copy the share link from YouTube using the Share button.',
+                admin_form_instructions_2: '2. Use the published switch to show or hide the video.',
+                admin_form_title_label: 'Title', admin_form_description_label: 'Description',
+                admin_form_category_label: 'Category', admin_form_thumbnail_label: 'Thumbnail',
+                admin_form_published_label: 'Published', admin_form_save: 'Save',
+                admin_list_table_title: 'Title', admin_list_table_category: 'Category',
+                admin_list_table_status: 'Status', admin_list_table_actions: 'Actions'
+            },
+            bn: {
+                nav_home: 'হোম', nav_videos: 'ভিডিও', nav_about: 'আমাদের সম্পর্কে', nav_contact: 'যোগাযোগ',
+                search_placeholder: 'ভিডিও খুঁজুন...', admin_login_btn: 'অ্যাডমিন লগইন',
+                footer_brand: 'কৃষকের দর্পণ', footer_tagline: 'কৃষকের হাতে আধুনিক জ্ঞান',
+                footer_developed_by: 'তৈরি করেছে', brand_name: 'কৃষকের দর্পণ', brand_subtitle: 'আধুনিক কৃষি জ্ঞান',
+                home_hero_badge: 'নতুন & নিরাপদ', home_hero_title: 'আধুনিক কৃষকদের জন্য ডিজিটাল সাপোর্ট',
+                home_hero_text: 'ভিডিও টিউটোরিয়াল, কৃষি কৌশল ও বাজারের সর্বশেষ তথ্য এক জায়গায়। আপনার ফসল আবিষ্কারের পথে আরও স্মার্ট হয়ে উঠুন।',
+                home_watch_now: 'ভিডিও দেখুন', home_admin_login: 'অ্যাডমিন লগইন',
+                home_feature_heading: 'কৃষিতে উন্নতির নতুন পথ',
+                home_feature_intro: 'আধুনিক কৃষি প্রযুক্তি, ফসল রক্ষণাবেক্ষণ এবং আয় বৃদ্ধির সহজ ভিডিও গাইড পাবেন।',
+                home_metric_views: 'ভিডিও ভিউ', home_metric_categories: 'বিশেষজ্ঞ ক্যাটেগরি',
+                home_categories_section_title: 'বৈশিষ্ট্যযুক্ত ক্যাটেগরি',
+                home_service_crops: 'ফসল পরামর্শ', home_service_crops_text: 'সঠিক সময়ে সঠিক পদ্ধতি নিয়ে বিস্তারিত ভিডিও গাইড।',
+                home_service_irrigation: 'সেচ ও মাটি', home_service_irrigation_text: 'জল ব্যবহার ও মাটির যত্নের সহজ নির্দেশিকা।',
+                home_service_market: 'বাজার বিশ্লেষণ', home_service_market_text: 'ফসল বিক্রি ও মূল্য সম্পর্কিত ধারণা।',
+                home_category_label_one: 'ধান চাষ', home_category_label_two: 'সবজি চাষ',
+                home_category_label_three: 'পশুপালন', home_category_label_four: 'জৈব কৃষি',
+                home_feature_title_1: 'বিশদ ভিডিও গাইড', home_feature_text_1: 'প্রতিটি ভিডিও কৃষকের সহজবোধ্য অভিজ্ঞতার ভিত্তিতে তৈরি।',
+                home_feature_title_2: 'মুহুর্তেই তথ্য', home_feature_text_2: 'দ্রুত আপনার ফসলের সঠিক পদ্ধতি দেখুন।',
+                admin_logout: 'লগ আউট', admin_login_feature_1: 'সুপার ইউজার সীমিত অ্যাক্সেস',
+                admin_login_feature_2: 'রিয়েল-টাইম ভিডিও স্ট্যাটস', admin_login_feature_3: 'নিরাপদ আধুনিক লগইন পেজ',
+                admin_published: 'প্রকাশিত', admin_draft: 'ড্রাফট', detail_category: 'শ্রেণী',
+                detail_views: 'দেখা হয়েছে', detail_uploaded_by: 'আপলোডকারী',
+                admin_form_help_title: 'YouTube লিঙ্ক ফরম্যাট',
+                admin_form_help_text: 'নিম্নলিখিত YouTube URL ফরম্যাট গ্রহণযোগ্য:',
+                admin_form_help_note: '✗ ভিডিওর ডান পাশ থেকে YouTube শেয়ার বোতাম থেকে লিংক কপি করুন।',
+                admin_form_cancel: 'বাতিল করুন', admin_delete_confirm: 'হ্যাঁ, মুছে ফেলুন',
+                admin_delete_cancel: 'বাতিল করুন এবং ফিরে যান',
+                videos_search_results: 'অনুসন্ধানের ফলাফল: "{query}"', videos_view_link: 'দেখুন',
+                videos_title: 'ভিডিও গাইড', videos_subtitle: 'সুপার ইউজার দ্বারা আপলোডকৃত শিক্ষণীয় ভিডিওগুলো দেখুন।',
+                videos_search_placeholder: 'ভিডিও খুঁজুন...', videos_no_results: 'কোন ভিডিও পাওয়া যায়নি। পরে আবার চেষ্টা করুন।',
+                detail_title: 'ভিডিও তথ্য', detail_published: 'প্রকাশিত', detail_by_admin: 'সুপার ইউজার',
+                detail_related: 'সম্পর্কিত ভিডিও', detail_no_related: 'আরো ভিডিও নেই।',
+                admin_dashboard_title: 'অ্যাডমিন ড্যাশবোর্ড',
+                admin_dashboard_description: 'এখান থেকে আপনি ভিডিও পরিচালনা, পরিসংখ্যান দেখুন এবং সাইট কন্টেন্ট নিয়ন্ত্রণ করুন।',
+                admin_dashboard_videos: 'ভিডিও তালিকা', admin_dashboard_add: 'নতুন ভিডিও যোগ করুন',
+                admin_dashboard_total_videos: 'মোট ভিডিও', admin_dashboard_published_videos: 'প্রকাশিত ভিডিও',
+                admin_dashboard_preview: 'ভিডিও প্রিভিউ প্যানেল',
+                admin_dashboard_preview_text: 'সর্বশেষ আপলোডকৃত ভিডিওটি এখানে লাইভ প্রিভিউর মাধ্যমে দেখুন।',
+                admin_dashboard_no_preview: 'কোনো ভিডিও প্রিভিউ উপলব্ধ নেই। আগে একটি ভিডিও যোগ করুন।',
+                admin_dashboard_quick_tips: 'দ্রুত প্রকাশ টিপস',
+                admin_dashboard_tip_1: '১. ভিডিও শিরোনাম এবং বর্ণনা দিন।',
+                admin_dashboard_tip_2: '২. ইউটিউব থেকে শেয়ার লিংক ব্যবহার করুন।',
+                admin_dashboard_tip_3: '৩. থাম্বনেইল দিলে লিস্ট পেজে সুন্দর দেখাবে।',
+                admin_dashboard_tip_4: '৪. প্রকাশিত টগল অন রাখুন।',
+                admin_dashboard_recent: 'সাম্প্রতিক ভিডিও', admin_list_title: 'ভিডিও ম্যানেজমেন্ট',
+                admin_list_description: 'এখানে ভিডিও তালিকা, সম্পাদনা ও মুছে ফেলার অপশন পাবেন।',
+                admin_new_video: 'নতুন ভিডিও', admin_edit: 'সম্পাদনা', admin_delete: 'মুছুন',
+                admin_no_videos: 'কোন ভিডিও পাওয়া যায়নি।',
+                admin_login_title: 'অ্যাডমিন লগইন',
+                admin_login_subtitle: 'সুপার ইউজার হিসেবে লগইন করুন এবং ভিডিও ও সাইট কন্টেন্ট সহজেই পরিচালনা করুন।',
+                admin_login_email_label: 'ইউজারনেম', admin_login_password_label: 'পাসওয়ার্ড',
+                admin_login_button: 'লগইন করুন', admin_login_note: 'সুপার ইউজার না হলে এই পোর্টাল ব্যবহার করবেন না।',
+                admin_delete_title: 'ভিডিও মুছুন',
+                admin_delete_warning: '"{title}" ভিডিওটি মুছে ফেলা হলে আর ফিরে পেতে পারবেন না।',
+                admin_form_title: 'ভিডিও তথ্য', admin_form_description: 'ভিডিওর বিস্তারিত তথ্য পূরণ করুন।',
+                admin_form_back: 'ফিরে যান ভিডিও তালিকায়',
+                admin_form_instructions_1: '১. ইউটিউব থেকে শেয়ার বোতাম থেকে লিংক কপি করুন।',
+                admin_form_instructions_2: '২. প্রকাশিত সুইচ অন রাখুন যাতে ভিডিও সাইটে দেখায়।',
+                admin_form_title_label: 'শিরোনাম', admin_form_description_label: 'বর্ণনা',
+                admin_form_category_label: 'ক্যাটেগরি', admin_form_thumbnail_label: 'থাম্বনেইল',
+                admin_form_published_label: 'প্রকাশিত', admin_form_save: 'সেভ',
+                admin_list_table_title: 'শিরোনাম', admin_list_table_category: 'ক্যাটেগরি',
+                admin_list_table_status: 'স্ট্যাটাস', admin_list_table_actions: 'অ্যাকশন',
+                admin_delete_confirm: 'হ্যাঁ, মুছে ফেলুন', admin_delete_cancel: 'বাতিল করুন এবং ফিরে যান',
+                home_cta_title: 'আরও স্মার্টভাবে বৃদ্ধি করতে প্রস্তুত?', home_cta_text: 'কৃষকের দর্পণ ব্যবহার করে হাজারো কৃষক ইতিমধ্যে তাদের ফলন বৃদ্ধি করছেন।',
+                home_cta_button: 'ভিডিও দেখুন',
+                about_chip: 'বিশ্বস্ত কৃষি শিক্ষা', about_title: 'প্রকৃত কৃষকদের জন্য তৈরি ভিডিও পাঠ দিয়ে আরও স্মার্ট চাষাবাদ লালন।',
+                about_description: 'কৃষকের দর্পণ ব্যবহারিক টিউটোরিয়াল, ফসল বিজ্ঞান এবং বাজার অন্তর্দৃষ্টি একত্রিত করে কৃষকদের একটি বিশ্বস্ত শেখার অভিজ্ঞতা প্রদান করে। আমাদের সম্পদ স্পষ্ট, স্থানীয় এবং অবিলম্বে উপকারী হওয়ার জন্য ডিজাইন করা হয়েছে।',
+                about_stat_guides: 'গাইড এবং ভিডিও', about_stat_satisfaction: 'কৃষক সন্তুষ্টি', about_stat_support: 'সহায়তা এবং আপডেট',
+                about_image_tag: 'বিশ্বস্ত কৃষি অন্তর্দৃষ্টি', about_mission_label: 'আমাদের মিশন', about_mission_text: 'প্রতিটি ক্ষেতের জন্য জ্ঞান বৃদ্ধি করুন।',
+                about_card_1_title: 'উদ্দেশ্য-নির্মিত সামগ্রী', about_card_1_text: 'প্রতিটি পাঠ কৃষকদের জন্য সহজ ভাষা, স্থানীয় উদাহরণ এবং ধাপে ধাপে নির্দেশাবলী ব্যবহার করে তৈরি।',
+                about_card_2_title: 'কৃষক-প্রথম সম্প্রদায়', about_card_2_text: 'আমরা কৃষকদের কথা শুনি এবং ফসল রক্ষণাবেক্ষণ থেকে বাজারের সময় এবং টেকসই অনুশীলন পর্যন্ত বাস্তব প্রয়োজন অনুযায়ী আমাদের ভিডিও অভিযোজিত করি।',
+                about_card_3_title: 'আরও ভাল ফলাফল', about_card_3_text: 'আমাদের টিউটোরিয়ালগুলি কৃষকদের খরচ সাশ্রয়, উৎপাদন উন্নত এবং প্রতিটি ঋতুতে আরও আত্মবিশ্বাসী সিদ্ধান্ত নিতে সাহায্য করে।',
+                about_quote_text: 'আমরা বিশ্বাস করি প্রতিটি কৃষক একটি বিশ্বস্ত গাইড পাওয়ার যোগ্য যা জ্ঞানকে আরও ভাল ফসলে পরিণত করে। এই কারণেই আমরা এমন সামগ্রী তৈরি করি যা তাজা, ব্যবহারিক এবং অনুসরণ করা সহজ।',
+                about_quote_footer: '— কৃষকের দর্পণ দল', about_diff_title: 'আমাদের কী আলাদা করে',
+                about_diff_text: 'গ্রাম থেকে বাজার পর্যন্ত, আমাদের প্ল্যাটফর্ম ভিডিও শেখাকে এমন পদক্ষেপের সাথে মিশ্রিত করে যা আপনি অবিলম্বে ব্যবহার করতে পারেন। আমরা জ্ঞান সরবরাহ করি, শুধু তথ্য নয়।'
+            }
+        };
+
+        function replacePlaceholders(text, el) {
+            return text.replace(/\{([a-zA-Z0-9_]+)\}/g, (_, name) => {
+                const key = `langVar${name.charAt(0).toUpperCase()}${name.slice(1)}`;
+                return el.dataset[key] ?? `{${name}}`;
+            });
+        }
+
+        function applyLanguage(lang) {
+            const translations = TRANSLATIONS[lang] || TRANSLATIONS.en;
+            document.documentElement.lang = lang === 'bn' ? 'bn' : 'en';
+            document.querySelectorAll('[data-lang-key]').forEach(el => {
+                const key = el.dataset.langKey;
+                if (key && translations[key] != null) {
+                    el.textContent = replacePlaceholders(translations[key], el);
+                }
+            });
+            document.querySelectorAll('[data-lang-placeholder-key]').forEach(el => {
+                const key = el.dataset.langPlaceholderKey;
+                if (key && translations[key] != null) el.placeholder = translations[key];
+            });
+            document.querySelectorAll('[data-lang-aria-key]').forEach(el => {
+                const key = el.dataset.langAriaKey;
+                if (key && translations[key] != null) el.setAttribute('aria-label', translations[key]);
+            });
+            ['language-toggle', 'language-toggle-mobile'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) btn.textContent = lang === 'bn' ? 'English' : 'বাংলা';
+            });
+            localStorage.setItem('siteLanguage', lang);
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            /* language */
+            const storedLang = localStorage.getItem('siteLanguage');
+            applyLanguage(storedLang === 'bn' ? 'bn' : 'en');
+
+            ['language-toggle', 'language-toggle-mobile'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) {
+                    btn.addEventListener('click', function () {
+                        const next = localStorage.getItem('siteLanguage') === 'bn' ? 'en' : 'bn';
+                        applyLanguage(next);
+                    });
+                }
+            });
+
+            /* search */
+            function goSearch(val) {
+                if (val.trim()) window.location.href = `/videos/?q=${encodeURIComponent(val.trim())}`;
+            }
+            ['search', 'mobile-search'].forEach(id => {
+                const inp = document.getElementById(id);
+                if (inp) inp.addEventListener('keypress', e => { if (e.key === 'Enter') goSearch(inp.value); });
+            });
+
+            /* mobile nav */
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileNav = document.getElementById('mobile-nav');
+            const icon = mobileBtn ? mobileBtn.querySelector('i') : null;
+            if (mobileBtn && mobileNav) {
+                mobileBtn.addEventListener('click', function () {
+                    const open = mobileNav.classList.toggle('open');
+                    if (icon) {
+                        icon.className = open ? 'fas fa-times' : 'fas fa-bars';
+                    }
+                });
+            }
+
+            /* active nav link */
+            const path = window.location.pathname;
+            document.querySelectorAll('.nav-links a, .mobile-nav a').forEach(a => {
+                if (a.getAttribute('href') === path) a.classList.add('active');
+            });
+
+        });
+    </script>
+</body>
+</html>
